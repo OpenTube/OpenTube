@@ -66,7 +66,9 @@ function run_app() {
 		echo "Error: this is not a OpenTube directory."
 		exit 1
 	fi
-	${BROWSER:-firefox} "http://localhost:$port/index.php" &
+	local url="http://localhost:$port/index.php"
+	printf "\n%s\n" "$url"
+	# ${BROWSER:-firefox} "$url" &
 	php -S "localhost:$port"
 }
 
