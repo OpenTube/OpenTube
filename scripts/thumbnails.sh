@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 # RESOLUTION=320x240 # 4:3
 WIDTH=329
 HEIGHT=180
@@ -49,7 +51,11 @@ function get_scaled_res() {
 	local sw
 	local sh
 	local scaled_res
-	res="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$video_path")"
+	if ! res="$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 "$video_path")"
+	then
+		echo "[-] Error: ffprobe failed on file $video_path" >&2
+		exit 1
+	fi
 	w="$(echo "$res" | cut -d'x' -f1)"
 	h="$(echo "$res" | cut -d'x' -f2)"
 	scaled_res="${w}x$h"
